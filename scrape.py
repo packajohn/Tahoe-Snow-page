@@ -52,7 +52,9 @@ def card(name, url, src, today):
                      f'<p>Winds: {e(d["Wind"])}</p><p><strong>{e(d["WeatherShortDescription"])}</strong></p></div></details>')
         body = f'<h3 class="bar">Snow Report</h3>{top}<h3 class="bar">Forecast</h3>{first}<h3>Weather Ahead</h3>{rows}'
     except (ValueError, KeyError, IndexError, TypeError) as err:
-        print(f"{name}: {err}", file=sys.stderr)
+        title = src.partition("<title>")[2].partition("</title>")[0].strip()
+        print(f"{name}: {err} | {len(src)} characters | title: {title!r} | "
+              f"snow data: {'FR.snowReportData' in src} | forecast data: {'FR.forecasts' in src}", file=sys.stderr)
         body = "<p>Couldn’t load this report.</p>"
     return f'<section id="{name}"><h2>{name}</h2>{body}<p><a href="{url}">Open {name}’s page</a></p></section>'
 
